@@ -1,0 +1,36 @@
+@import 'tailwindcss';
+
+/* 테마 */
+:root{
+  --bg: #0a0a0a;
+  --fg: #e5e7eb;
+  --accent: #60a5fa;
+  --muted: #9ca3af;
+}
+
+html, body, #__next { height: 100%; }
+
+/* 포커스 가시성 */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 카드 깊이감 — blur 제거, 투명 PNG 살리기 */
+.card-depth { transition: transform .25s ease, opacity .25s ease; will-change: transform, opacity; }
+.card-depth[data-active='true']{ opacity: 1; }
+.card-depth[data-active='false']{ opacity: .88; }
+
+/* 미래 지향 배경 */
+.bg-future {
+  background:
+    radial-gradient(1200px 800px at 50% -10%, rgba(96,165,250,.22), transparent 60%),
+    radial-gradient(900px 700px at 85% 120%, rgba(168,85,247,.18), transparent 60%),
+    linear-gradient(180deg, #0a0a0a 0%, #0b0c10 60%, #0a0a0a 100%);
+}
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse at center, black 55%, transparent 85%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 55%, transparent 85%);
+  opacity: .6;
+}
